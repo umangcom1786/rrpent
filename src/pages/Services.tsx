@@ -143,20 +143,16 @@ const Services = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="py-16 md:py-24 gradient-hero relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,_hsl(var(--gold))_0%,_transparent_40%)]" />
-        </div>
-        
-        <div className="container-narrow relative z-10">
+      <section className="py-12 md:py-20 bg-light-blue">
+        <div className="container-narrow">
           <div className="max-w-3xl">
-            <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-4 opacity-0 animate-fade-in">
+            <span className="inline-block text-primary font-medium text-sm tracking-wider uppercase mb-4 opacity-0 animate-fade-in">
               Our Services
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6 opacity-0 animate-fade-in-up animation-delay-100">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 opacity-0 animate-fade-in-up animation-delay-100">
               Government Documentation & Registration Services
             </h1>
-            <p className="text-lg text-silver/90 leading-relaxed opacity-0 animate-fade-in-up animation-delay-200">
+            <p className="text-lg text-muted-foreground leading-relaxed opacity-0 animate-fade-in-up animation-delay-200">
               Complete documentation support for Gumasta License, Udyam/MSME Registration, 
               Rent Agreements, and Food License. Fast, reliable, and professional service.
             </p>
@@ -165,27 +161,27 @@ const Services = () => {
       </section>
 
       {/* Services List */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-background">
         <div className="container-narrow">
-          <div className="space-y-16">
+          <div className="space-y-12">
             {services.map((service, index) => (
               <div
                 key={service.title}
                 id={service.title.toLowerCase().replace(/\s+/g, "-")}
                 className="scroll-mt-24"
               >
-                <div className="bg-card rounded-2xl shadow-card border border-border/50 overflow-hidden opacity-0 animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
+                <div className="bg-card rounded-2xl border border-border shadow-soft overflow-hidden opacity-0 animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
                   {/* Header */}
-                  <div className="bg-gradient-to-r from-primary to-royal p-6 md:p-8">
+                  <div className="bg-primary p-6 md:p-8">
                     <div className="flex items-start gap-4">
                       <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-primary-foreground/20 flex items-center justify-center">
                         <service.icon className="h-7 w-7 text-primary-foreground" />
                       </div>
                       <div className="flex-1">
                         <h2 className="text-2xl md:text-3xl font-bold text-primary-foreground">{service.title}</h2>
-                        <p className="text-silver/80">{service.subtitle}</p>
+                        <p className="text-primary-foreground/70">{service.subtitle}</p>
                         {service.timeline && (
-                          <span className="inline-block mt-2 px-3 py-1 rounded-full bg-gold/20 text-gold text-sm font-medium">
+                          <span className="inline-block mt-2 px-3 py-1 rounded-full bg-primary-foreground/20 text-primary-foreground text-sm font-medium">
                             Timeline: {service.timeline}
                           </span>
                         )}
@@ -203,13 +199,13 @@ const Services = () => {
                       {/* Benefits */}
                       <div>
                         <h3 className="font-semibold text-lg text-foreground mb-4 flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-gold" />
+                          <span className="w-2 h-2 rounded-full bg-primary" />
                           Key Benefits
                         </h3>
                         <ul className="space-y-3">
                           {service.benefits.map((benefit) => (
                             <li key={benefit} className="flex items-start gap-2 text-sm text-muted-foreground">
-                              <CheckCircle className="h-4 w-4 text-gold flex-shrink-0 mt-0.5" />
+                              <CheckCircle className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
                               {benefit}
                             </li>
                           ))}
@@ -219,13 +215,13 @@ const Services = () => {
                       {/* Documents */}
                       <div>
                         <h3 className="font-semibold text-lg text-foreground mb-4 flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-primary" />
+                          <span className="w-2 h-2 rounded-full bg-blue-accent" />
                           Required Documents
                         </h3>
                         <ul className="space-y-3">
                           {service.documents.map((doc) => (
                             <li key={doc} className="flex items-start gap-2 text-sm text-muted-foreground">
-                              <FileText className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                              <FileText className="h-4 w-4 text-blue-accent flex-shrink-0 mt-0.5" />
                               {doc}
                             </li>
                           ))}
@@ -235,13 +231,13 @@ const Services = () => {
                       {/* Process */}
                       <div>
                         <h3 className="font-semibold text-lg text-foreground mb-4 flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-royal" />
+                          <span className="w-2 h-2 rounded-full bg-foreground" />
                           Our Process
                         </h3>
                         <ol className="space-y-4">
                           {service.process.map((step, i) => (
                             <li key={step.step} className="flex items-start gap-3">
-                              <span className="flex-shrink-0 w-6 h-6 rounded-full bg-royal text-primary-foreground text-xs flex items-center justify-center font-bold">
+                              <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center font-bold">
                                 {i + 1}
                               </span>
                               <div>
@@ -260,9 +256,9 @@ const Services = () => {
                         <h3 className="font-semibold text-lg text-foreground mb-4">License Types</h3>
                         <div className="grid md:grid-cols-3 gap-4">
                           {service.types.map((type) => (
-                            <div key={type.name} className="p-4 rounded-xl bg-secondary/50 border border-border/50">
+                            <div key={type.name} className="p-4 rounded-xl bg-light-blue border border-border">
                               <h4 className="font-semibold text-foreground">{type.name}</h4>
-                              <p className="text-sm text-gold font-medium mb-2">{type.turnover}</p>
+                              <p className="text-sm text-primary font-medium mb-2">{type.turnover}</p>
                               <p className="text-xs text-muted-foreground">{type.description}</p>
                             </div>
                           ))}
@@ -272,7 +268,7 @@ const Services = () => {
                     
                     {/* CTA */}
                     <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row gap-4">
-                      <Button asChild variant="gold">
+                      <Button asChild variant="coral">
                         <a href="tel:+917607931887">
                           <Phone className="h-4 w-4" />
                           Get This Service
@@ -294,7 +290,7 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-secondary/30">
+      <section className="py-16 bg-light-blue">
         <div className="container-narrow text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
             Need Help Choosing the Right Service?
@@ -303,7 +299,7 @@ const Services = () => {
             Contact us for a free consultation. Our experts will guide you through the 
             documentation process and help you choose the right services for your needs.
           </p>
-          <Button asChild variant="gold" size="xl">
+          <Button asChild variant="coral" size="xl">
             <Link to="/contact">
               Contact Us Now
               <ArrowRight className="h-5 w-5" />

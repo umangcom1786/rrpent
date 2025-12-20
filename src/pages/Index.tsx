@@ -1,10 +1,9 @@
-import { Phone, MessageCircle, ArrowRight, CheckCircle, Store, Building2, FileText, UtensilsCrossed } from "lucide-react";
+import { Phone, MessageCircle, ArrowRight, CheckCircle, Store, Building2, FileText, UtensilsCrossed, Search, Users, Shield, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ServiceCard from "@/components/services/ServiceCard";
 import ReviewCard from "@/components/reviews/ReviewCard";
-import heroBg from "@/assets/hero-bg.jpg";
 
 const services = [
   {
@@ -30,11 +29,10 @@ const services = [
 ];
 
 const whyChooseUs = [
-  "Fast processing within promised timelines",
-  "Verified & error-free documentation",
-  "Affordable and transparent charges",
-  "Professional support throughout the process",
-  "End-to-end assistance from start to finish",
+  { icon: Clock, text: "Fast processing within promised timelines" },
+  { icon: Shield, text: "Verified & error-free documentation" },
+  { icon: Users, text: "Professional support throughout the process" },
+  { icon: CheckCircle, text: "Affordable and transparent charges" },
 ];
 
 const reviews = [
@@ -64,160 +62,111 @@ const reviews = [
   },
 ];
 
-const detailedServices = [
-  {
-    icon: Store,
-    title: "Gumasta License",
-    subtitle: "Shop Act Registration",
-    benefits: [
-      "Legal authorization to operate your shop/business",
-      "Required for opening bank accounts",
-      "Essential for various government schemes",
-      "Protects employee rights",
-    ],
-    documents: [
-      "PAN Card & Aadhaar Card",
-      "Passport size photos",
-      "Rent Agreement / Ownership proof",
-      "Electricity bill",
-    ],
-    process: [
-      "Submit required documents",
-      "Application filing at labor office",
-      "Verification process",
-      "License issuance (3-7 days)",
-    ],
-  },
-  {
-    icon: Building2,
-    title: "Udyam / MSME Registration",
-    subtitle: "Micro, Small & Medium Enterprises",
-    benefits: [
-      "Access to government subsidies & schemes",
-      "Priority sector lending benefits",
-      "Collateral-free loans",
-      "Tax exemptions and rebates",
-    ],
-    documents: [
-      "Aadhaar Card of proprietor",
-      "PAN Card details",
-      "Business address proof",
-      "Bank account details",
-    ],
-    process: [
-      "Online application submission",
-      "Aadhaar verification",
-      "Document verification",
-      "Certificate issuance (instant to 2 days)",
-    ],
-  },
-  {
-    icon: FileText,
-    title: "Rent Agreement",
-    subtitle: "Documentation Service",
-    benefits: [
-      "Legally binding document",
-      "Protects landlord & tenant rights",
-      "Required for address proof",
-      "Essential for business registration",
-    ],
-    documents: [
-      "ID proof of both parties",
-      "Property documents",
-      "Passport size photos",
-      "Previous agreement (if renewal)",
-    ],
-    process: [
-      "Document drafting",
-      "Stamp duty payment",
-      "Notarization",
-      "Registration (if required)",
-    ],
-  },
-  {
-    icon: UtensilsCrossed,
-    title: "Food License (FSSAI)",
-    subtitle: "Food Safety Registration",
-    benefits: [
-      "Legal authorization for food business",
-      "Builds customer trust",
-      "Avoids legal penalties",
-      "Required for food delivery platforms",
-    ],
-    types: [
-      { name: "Basic Registration", desc: "For small businesses (turnover < 12 Lakhs)" },
-      { name: "State License", desc: "For medium businesses (turnover 12-20 Crores)" },
-      { name: "Central License", desc: "For large businesses (turnover > 20 Crores)" },
-    ],
-    documents: [
-      "ID & Address proof",
-      "Business registration proof",
-      "Food safety plan",
-      "NOC from local authority",
-    ],
-  },
+const stats = [
+  { number: "₹10L+", label: "Saved for Customers" },
+  { number: "500+", label: "Documents Processed" },
+  { number: "99%", label: "Success Rate" },
 ];
 
 const Index = () => {
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center gradient-hero overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={heroBg}
-            alt="Professional documentation services"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/60" />
-        
-        <div className="container-narrow relative z-10 py-20">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 text-gold text-sm font-medium mb-6 opacity-0 animate-fade-in">
-              <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-              Fast • Reliable • Professional
+      {/* Hero Section - NoBroker Style */}
+      <section className="relative bg-background py-12 md:py-20">
+        <div className="container-narrow">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-blue text-primary text-sm font-medium mb-6 opacity-0 animate-fade-in">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                Fast • Reliable • Professional
+              </div>
+              
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-6 opacity-0 animate-fade-in-up animation-delay-100">
+                Government Documentation{" "}
+                <span className="text-primary">Made Simple</span>
+              </h1>
+              
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed opacity-0 animate-fade-in-up animation-delay-200">
+                Gumasta • Udyam/MSME • Rent Agreement • Food License – All in One Place. 
+                Skip the hassle, save time & money with our professional documentation services.
+              </p>
+              
+              {/* Search-like CTA */}
+              <div className="bg-card border border-border rounded-2xl p-4 shadow-card mb-6 opacity-0 animate-fade-in-up animation-delay-300">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-secondary rounded-xl">
+                    <Search className="h-5 w-5 text-muted-foreground" />
+                    <span className="text-muted-foreground">What service do you need?</span>
+                  </div>
+                  <Button asChild variant="coral" size="lg" className="shrink-0">
+                    <Link to="/services">
+                      Explore Services
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-3 opacity-0 animate-fade-in-up animation-delay-400">
+                <Button asChild variant="coral" size="lg">
+                  <a href="tel:+917607931887">
+                    <Phone className="h-5 w-5" />
+                    Call Now
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <a href="https://wa.me/917607931887" target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-5 w-5" />
+                    WhatsApp Us
+                  </a>
+                </Button>
+              </div>
             </div>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6 opacity-0 animate-fade-in-up animation-delay-100">
-              Fast & Reliable Government{" "}
-              <span className="text-gradient">Documentation Services</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-silver/90 mb-8 leading-relaxed opacity-0 animate-fade-in-up animation-delay-200">
-              Gumasta • Udyam/MSME • Rent Agreement • Food License – All in One Place. 
-              Professional support for all your business registration needs.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 opacity-0 animate-fade-in-up animation-delay-300">
-              <Button asChild variant="gold" size="xl">
-                <a href="tel:+917607931887">
-                  <Phone className="h-5 w-5" />
-                  Call Now
-                </a>
-              </Button>
-              <Button asChild variant="hero-outline" size="xl">
-                <a href="https://wa.me/917607931887" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp Us
-                </a>
-              </Button>
+
+            {/* Stats Cards - NoBroker Style */}
+            <div className="relative opacity-0 animate-fade-in animation-delay-300">
+              <div className="bg-light-blue rounded-3xl p-8 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+                <div className="absolute bottom-0 left-0 w-24 h-24 bg-blue-accent/10 rounded-full translate-y-1/2 -translate-x-1/2" />
+                
+                <h3 className="text-lg font-semibold text-foreground mb-6 relative z-10">We Make A Difference</h3>
+                
+                <div className="grid grid-cols-3 gap-4 relative z-10">
+                  {stats.map((stat, index) => (
+                    <div key={stat.label} className="text-center">
+                      <p className="text-2xl md:text-3xl font-bold text-primary mb-1">{stat.number}</p>
+                      <p className="text-xs text-muted-foreground">{stat.label}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <div className="flex items-center gap-4">
+                    <div className="flex -space-x-2">
+                      {["RS", "PP", "AK", "SD"].map((initials, i) => (
+                        <div key={i} className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-medium border-2 border-background">
+                          {initials}
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      <span className="font-semibold text-foreground">500+</span> happy customers
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        
-        {/* Decorative elements */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" />
       </section>
 
       {/* Services Overview */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-light-blue">
         <div className="container-narrow">
           <div className="text-center mb-12">
-            <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-3 opacity-0 animate-fade-in">
+            <span className="inline-block text-primary font-medium text-sm tracking-wider uppercase mb-2 opacity-0 animate-fade-in">
               What We Offer
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 opacity-0 animate-fade-in animation-delay-100">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 opacity-0 animate-fade-in animation-delay-100">
               Our Core Services
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto opacity-0 animate-fade-in animation-delay-200">
@@ -225,7 +174,7 @@ const Index = () => {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4">
             {services.map((service, index) => (
               <ServiceCard
                 key={service.title}
@@ -238,7 +187,7 @@ const Index = () => {
           </div>
           
           <div className="text-center mt-10 opacity-0 animate-fade-in animation-delay-500">
-            <Button asChild variant="default" size="lg">
+            <Button asChild variant="coral" size="lg">
               <Link to="/services">
                 View All Services
                 <ArrowRight className="h-4 w-4" />
@@ -248,168 +197,61 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Detailed Services */}
-      <section className="py-20 bg-secondary/30">
-        <div className="container-narrow">
-          <div className="text-center mb-12">
-            <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-3">
-              Detailed Information
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Complete Service Details
-            </h2>
-          </div>
-          
-          <div className="space-y-8">
-            {detailedServices.map((service, index) => (
-              <div
-                key={service.title}
-                className="bg-card rounded-2xl shadow-card border border-border/50 overflow-hidden opacity-0 animate-fade-in-up"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="p-6 md:p-8">
-                  <div className="flex items-start gap-4 mb-6">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-primary flex items-center justify-center">
-                      <service.icon className="h-7 w-7 text-primary-foreground" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl md:text-2xl font-bold text-foreground">{service.title}</h3>
-                      <p className="text-muted-foreground">{service.subtitle}</p>
-                    </div>
-                  </div>
-                  
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {/* Benefits */}
-                    <div>
-                      <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                        Benefits
-                      </h4>
-                      <ul className="space-y-2">
-                        {service.benefits.map((benefit) => (
-                          <li key={benefit} className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <CheckCircle className="h-4 w-4 text-gold flex-shrink-0 mt-0.5" />
-                            {benefit}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    {/* Documents */}
-                    <div>
-                      <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Required Documents
-                      </h4>
-                      <ul className="space-y-2">
-                        {service.documents.map((doc) => (
-                          <li key={doc} className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <FileText className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                            {doc}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    {/* Process or Types */}
-                    <div>
-                      {service.process ? (
-                        <>
-                          <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-royal" />
-                            Process
-                          </h4>
-                          <ol className="space-y-2">
-                            {service.process.map((step, i) => (
-                              <li key={step} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-royal/10 text-royal text-xs flex items-center justify-center font-medium">
-                                  {i + 1}
-                                </span>
-                                {step}
-                              </li>
-                            ))}
-                          </ol>
-                        </>
-                      ) : service.types ? (
-                        <>
-                          <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-royal" />
-                            License Types
-                          </h4>
-                          <ul className="space-y-3">
-                            {service.types.map((type) => (
-                              <li key={type.name} className="text-sm">
-                                <span className="font-medium text-foreground">{type.name}</span>
-                                <p className="text-muted-foreground text-xs mt-0.5">{type.desc}</p>
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Why Choose Us */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-background">
         <div className="container-narrow">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-3">
+              <span className="inline-block text-primary font-medium text-sm tracking-wider uppercase mb-2">
                 Why RRP Enterprises
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Why Customers Trust RRP Enterprises
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+                Why Customers Trust Us
               </h2>
               <p className="text-muted-foreground mb-8">
                 With years of experience in government documentation services, we ensure 
                 hassle-free registration and licensing for your business needs.
               </p>
               
-              <ul className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
                 {whyChooseUs.map((item, index) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 opacity-0 animate-fade-in-up"
+                  <div
+                    key={item.text}
+                    className="flex items-start gap-3 p-4 rounded-xl bg-light-blue opacity-0 animate-fade-in-up"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
-                    <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center">
-                      <CheckCircle className="h-4 w-4 text-gold" />
+                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <item.icon className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="text-foreground">{item}</span>
-                  </li>
+                    <span className="text-sm text-foreground font-medium">{item.text}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
               
-              <Button asChild variant="gold" size="lg" className="mt-8">
+              <Button asChild variant="coral" size="lg" className="mt-8">
                 <Link to="/contact">Get Started Today</Link>
               </Button>
             </div>
             
             <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-elevated">
-                <img
-                  src={heroBg}
-                  alt="Professional documentation"
-                  className="w-full h-80 object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
-              </div>
-              
-              {/* Stats cards */}
-              <div className="absolute -bottom-6 -left-6 bg-card rounded-xl shadow-elevated p-4 border border-border/50">
-                <p className="text-3xl font-bold text-gold">500+</p>
-                <p className="text-sm text-muted-foreground">Happy Clients</p>
-              </div>
-              
-              <div className="absolute -top-6 -right-6 bg-card rounded-xl shadow-elevated p-4 border border-border/50">
-                <p className="text-3xl font-bold text-primary">99%</p>
-                <p className="text-sm text-muted-foreground">Success Rate</p>
+              <div className="bg-light-blue rounded-3xl p-8">
+                <div className="space-y-4">
+                  {[
+                    { label: "Avoid Middlemen", desc: "Direct professional service, no hidden charges" },
+                    { label: "Free Consultation", desc: "Get expert advice before you start" },
+                    { label: "End-to-End Support", desc: "We handle everything from start to finish" },
+                  ].map((item, i) => (
+                    <div key={item.label} className="flex items-start gap-4 p-4 bg-card rounded-xl shadow-soft">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <CheckCircle className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground">{item.label}</h4>
+                        <p className="text-sm text-muted-foreground">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -417,21 +259,21 @@ const Index = () => {
       </section>
 
       {/* Reviews Section */}
-      <section className="py-20 bg-secondary/30">
+      <section className="py-16 bg-light-blue">
         <div className="container-narrow">
           <div className="text-center mb-12">
-            <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-3">
+            <span className="inline-block text-primary font-medium text-sm tracking-wider uppercase mb-2">
               Testimonials
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              What Our Clients Say
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+              Our Customers Love Us
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Trusted by hundreds of businesses across Mumbai for documentation services
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4">
             {reviews.map((review, index) => (
               <ReviewCard
                 key={review.name}
@@ -447,7 +289,7 @@ const Index = () => {
           <div className="text-center mt-10">
             <Button asChild variant="outline" size="lg">
               <Link to="/reviews">
-                View All Reviews
+                See All Reviews
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -456,32 +298,24 @@ const Index = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 gradient-hero relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,_hsl(var(--gold))_0%,_transparent_50%)]" />
-        </div>
-        
-        <div className="container-narrow relative z-10 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+      <section className="py-16 bg-dark-grey">
+        <div className="container-narrow text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary-foreground mb-4">
             Ready to Get Started?
           </h2>
-          <p className="text-lg text-silver/90 mb-8 max-w-2xl mx-auto">
-            Contact us today for fast and reliable documentation services. 
-            Our team is ready to assist you with all your registration needs.
+          <p className="text-primary-foreground/70 mb-8 max-w-2xl mx-auto">
+            Let us handle your documentation needs while you focus on growing your business. 
+            Get in touch today for a free consultation.
           </p>
-          
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild variant="gold" size="xl">
+            <Button asChild variant="coral" size="xl">
               <a href="tel:+917607931887">
                 <Phone className="h-5 w-5" />
-                Call: +91 76079 31887
+                Call Now
               </a>
             </Button>
             <Button asChild variant="hero-outline" size="xl">
-              <Link to="/contact">
-                Contact Us
-                <ArrowRight className="h-5 w-5" />
-              </Link>
+              <Link to="/contact">Request Callback</Link>
             </Button>
           </div>
         </div>

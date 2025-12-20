@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,75 +6,76 @@
 
 @layer base {
   :root {
-    /* Brand Colors - RRP Enterprises */
-    --navy: 216 70% 13%;
-    --royal-blue: 220 76% 40%;
-    --gold: 44 80% 46%;
-    --silver: 218 14% 79%;
+    /* NoBroker-inspired Color Palette */
+    --coral: 355 100% 45%;
+    --coral-light: 355 100% 55%;
+    --dark-grey: 220 15% 20%;
+    --light-blue: 210 100% 97%;
+    --blue-accent: 210 80% 55%;
     
     --background: 0 0% 100%;
-    --foreground: 216 70% 13%;
+    --foreground: 220 15% 20%;
 
     --card: 0 0% 100%;
-    --card-foreground: 216 70% 13%;
+    --card-foreground: 220 15% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 216 70% 13%;
+    --popover-foreground: 220 15% 20%;
 
-    --primary: 220 76% 40%;
+    --primary: 355 100% 45%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 218 14% 95%;
-    --secondary-foreground: 216 70% 13%;
+    --secondary: 210 100% 97%;
+    --secondary-foreground: 220 15% 20%;
 
-    --muted: 218 14% 95%;
-    --muted-foreground: 216 30% 40%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 10% 45%;
 
-    --accent: 44 80% 46%;
-    --accent-foreground: 216 70% 13%;
+    --accent: 210 80% 55%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 218 14% 89%;
-    --input: 218 14% 89%;
-    --ring: 220 76% 40%;
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 355 100% 45%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
     /* Custom tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(216 70% 13%) 0%, hsl(220 76% 30%) 50%, hsl(220 76% 40%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(44 80% 46%) 0%, hsl(44 90% 55%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(220 76% 40% / 0.05) 0%, hsl(220 76% 40% / 0.02) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(220 15% 15%) 0%, hsl(220 20% 25%) 100%);
+    --gradient-coral: linear-gradient(135deg, hsl(355 100% 45%) 0%, hsl(355 100% 55%) 100%);
+    --gradient-blue: linear-gradient(135deg, hsl(210 80% 55%) 0%, hsl(210 90% 65%) 100%);
     
-    --shadow-soft: 0 4px 20px -4px hsl(216 70% 13% / 0.1);
-    --shadow-card: 0 8px 30px -8px hsl(216 70% 13% / 0.12);
-    --shadow-elevated: 0 20px 50px -15px hsl(216 70% 13% / 0.15);
-    --shadow-gold: 0 4px 20px -4px hsl(44 80% 46% / 0.4);
+    --shadow-soft: 0 2px 8px -2px hsl(220 15% 20% / 0.08);
+    --shadow-card: 0 4px 16px -4px hsl(220 15% 20% / 0.1);
+    --shadow-elevated: 0 12px 32px -8px hsl(220 15% 20% / 0.15);
+    --shadow-coral: 0 4px 16px -4px hsl(355 100% 45% / 0.35);
 
-    --font-heading: 'Outfit', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
   }
 
   .dark {
-    --background: 216 70% 8%;
+    --background: 220 15% 10%;
     --foreground: 0 0% 98%;
-    --card: 216 70% 10%;
+    --card: 220 15% 13%;
     --card-foreground: 0 0% 98%;
-    --popover: 216 70% 10%;
+    --popover: 220 15% 13%;
     --popover-foreground: 0 0% 98%;
-    --primary: 220 76% 50%;
+    --primary: 355 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 216 50% 15%;
+    --secondary: 220 15% 18%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 216 50% 15%;
-    --muted-foreground: 218 14% 65%;
-    --accent: 44 80% 50%;
-    --accent-foreground: 216 70% 13%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 210 80% 60%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 216 50% 18%;
-    --input: 216 50% 18%;
-    --ring: 220 76% 50%;
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 355 100% 50%;
   }
 }
 
@@ -85,7 +86,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -103,8 +104,8 @@
     background: var(--gradient-hero);
   }
 
-  .gradient-gold {
-    background: var(--gradient-gold);
+  .gradient-coral {
+    background: var(--gradient-coral);
   }
 
   .shadow-soft {
@@ -119,13 +120,13 @@
     box-shadow: var(--shadow-elevated);
   }
 
-  .shadow-gold {
-    box-shadow: var(--shadow-gold);
+  .shadow-coral {
+    box-shadow: var(--shadow-coral);
   }
 
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-gold);
+    background-image: var(--gradient-coral);
   }
 }
 
@@ -134,7 +135,7 @@
   @keyframes fade-in {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -145,7 +146,7 @@
   @keyframes fade-in-up {
     from {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(20px);
     }
     to {
       opacity: 1;
@@ -156,7 +157,7 @@
   @keyframes slide-in-right {
     from {
       opacity: 0;
-      transform: translateX(30px);
+      transform: translateX(20px);
     }
     to {
       opacity: 1;
@@ -169,29 +170,29 @@
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
     }
   }
 
   @keyframes pulse-glow {
     0%, 100% {
-      box-shadow: 0 0 20px hsl(44 80% 46% / 0.3);
+      box-shadow: 0 0 16px hsl(355 100% 45% / 0.25);
     }
     50% {
-      box-shadow: 0 0 40px hsl(44 80% 46% / 0.5);
+      box-shadow: 0 0 32px hsl(355 100% 45% / 0.4);
     }
   }
 
   .animate-fade-in {
-    animation: fade-in 0.6s ease-out forwards;
+    animation: fade-in 0.4s ease-out forwards;
   }
 
   .animate-fade-in-up {
-    animation: fade-in-up 0.7s ease-out forwards;
+    animation: fade-in-up 0.5s ease-out forwards;
   }
 
   .animate-slide-in-right {
-    animation: slide-in-right 0.5s ease-out forwards;
+    animation: slide-in-right 0.4s ease-out forwards;
   }
 
   .animate-float {

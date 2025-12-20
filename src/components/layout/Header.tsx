@@ -16,10 +16,10 @@ const Header = () => {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full bg-background border-b border-border">
       <div className="container-narrow flex h-16 items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-3 group">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-transform group-hover:scale-105">
             <FileText className="h-5 w-5" />
           </div>
@@ -37,8 +37,8 @@ const Header = () => {
               to={link.href}
               className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                 location.pathname === link.href
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  ? "text-primary bg-secondary"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
             >
               {link.label}
@@ -48,14 +48,14 @@ const Header = () => {
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center gap-3">
-          <Button asChild variant="gold" size="sm">
+          <Button asChild variant="coral" size="sm">
             <Link to="/contact">Get Service Now</Link>
           </Button>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
+          className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -74,14 +74,14 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)}
                 className={`px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
                   location.pathname === link.href
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "text-primary bg-secondary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <Button asChild variant="gold" className="mt-2">
+            <Button asChild variant="coral" className="mt-2">
               <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
                 Get Service Now
               </Link>

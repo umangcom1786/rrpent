@@ -14,38 +14,38 @@ const ReviewCard = ({ name, review, rating, location, className, delay = 0 }: Re
   return (
     <div
       className={cn(
-        "p-6 rounded-2xl bg-card border border-border/50 shadow-card hover:shadow-elevated transition-all duration-300 opacity-0 animate-fade-in-up",
+        "p-6 rounded-2xl bg-card border border-border shadow-soft hover:shadow-card transition-all duration-300 opacity-0 animate-fade-in-up",
         className
       )}
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Stars */}
-      <div className="flex gap-1 mb-4">
+      <div className="flex gap-0.5 mb-4">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
             key={i}
             className={cn(
-              "h-5 w-5",
-              i < rating ? "text-gold fill-gold" : "text-border"
+              "h-4 w-4",
+              i < rating ? "text-amber-400 fill-amber-400" : "text-border"
             )}
           />
         ))}
       </div>
       
       {/* Review Text */}
-      <p className="text-foreground/80 leading-relaxed mb-4 italic">
+      <p className="text-foreground/80 leading-relaxed mb-4 text-sm">
         "{review}"
       </p>
       
       {/* Author */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-          <span className="text-primary font-semibold text-sm">
+        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+          <span className="text-primary-foreground font-semibold text-sm">
             {name.split(" ").map(n => n[0]).join("")}
           </span>
         </div>
         <div>
-          <p className="font-medium text-foreground">{name}</p>
+          <p className="font-medium text-foreground text-sm">{name}</p>
           {location && (
             <p className="text-xs text-muted-foreground">{location}</p>
           )}
