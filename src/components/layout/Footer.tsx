@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FileText, Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 const Footer = () => {
-  return <footer className="bg-navy text-primary-foreground">
+  return <footer className="bg-dark-grey text-primary-foreground">
       <div className="container-narrow py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
