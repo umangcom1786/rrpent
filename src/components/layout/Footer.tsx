@@ -96,7 +96,7 @@ const Footer = () => {
               </a>)}
           </div>
           <p className="text-xs text-silver/40">
-            Powered by <a href="https://lovable.dev" className="hover:text-gold transition-colors" target="_blank" rel="noopener noreferrer">Lovable.dev</a>
+            Powered by <a className="hover:text-gold transition-colors" target="_blank" rel="noopener noreferrer" href="https://websiteandappdeveloper.in/">​WAAD Technologies </a>
           </p>
         </div>
       </div>
