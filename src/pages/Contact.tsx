@@ -43,20 +43,16 @@ const Contact = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="py-16 md:py-24 gradient-hero relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,_hsl(var(--gold))_0%,_transparent_40%)]" />
-        </div>
-        
-        <div className="container-narrow relative z-10">
+      <section className="py-12 md:py-20 bg-light-blue">
+        <div className="container-narrow">
           <div className="max-w-3xl">
-            <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-4 opacity-0 animate-fade-in">
+            <span className="inline-block text-primary font-medium text-sm tracking-wider uppercase mb-4 opacity-0 animate-fade-in">
               Get In Touch
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6 opacity-0 animate-fade-in-up animation-delay-100">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 opacity-0 animate-fade-in-up animation-delay-100">
               Contact RRP Enterprises
             </h1>
-            <p className="text-lg text-silver/90 leading-relaxed opacity-0 animate-fade-in-up animation-delay-200">
+            <p className="text-lg text-muted-foreground leading-relaxed opacity-0 animate-fade-in-up animation-delay-200">
               Have questions about our services? Need help with documentation? 
               We're here to help. Reach out to us today!
             </p>
@@ -65,25 +61,25 @@ const Contact = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-background">
         <div className="container-narrow">
           <div className="grid lg:grid-cols-5 gap-12">
             {/* Contact Info */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="lg:col-span-2 space-y-6">
               <div>
-                <h2 className="text-2xl font-bold text-foreground mb-6">Contact Information</h2>
-                <p className="text-muted-foreground mb-8">
+                <h2 className="text-2xl font-bold text-foreground mb-4">Contact Information</h2>
+                <p className="text-muted-foreground">
                   Feel free to reach out to us through any of these channels. We typically respond within 1 hour during business hours.
                 </p>
               </div>
 
-              <div className="space-y-6">
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-card shadow-soft border border-border/50">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="h-6 w-6 text-primary" />
+              <div className="space-y-4">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-light-blue">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <MapPin className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Office Address</h3>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Office Address</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       Shree Dhara Dham Society, B12, 90 Feet Rd,<br />
                       near Ganesh Mandir, Ashtavinayak CHS,<br />
@@ -93,38 +89,38 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-card shadow-soft border border-border/50">
-                  <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0">
-                    <Phone className="h-6 w-6 text-gold" />
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-light-blue">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Phone className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Phone / WhatsApp</h3>
-                    <a href="tel:+917607931887" className="text-primary hover:text-gold transition-colors font-medium">
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Phone / WhatsApp</h3>
+                    <a href="tel:+917607931887" className="text-primary hover:underline font-medium text-sm">
                       +91 76079 31887
                     </a>
                     <p className="text-xs text-muted-foreground mt-1">Available Mon-Sat, 9 AM - 7 PM</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-card shadow-soft border border-border/50">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="h-6 w-6 text-primary" />
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-light-blue">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Mail className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                    <a href="mailto:rrpenterprises18@gmail.com" className="text-primary hover:text-gold transition-colors font-medium">
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Email</h3>
+                    <a href="mailto:rrpenterprises18@gmail.com" className="text-primary hover:underline font-medium text-sm">
                       rrpenterprises18@gmail.com
                     </a>
                     <p className="text-xs text-muted-foreground mt-1">We reply within 24 hours</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-card shadow-soft border border-border/50">
-                  <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0">
-                    <Clock className="h-6 w-6 text-gold" />
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-light-blue">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Clock className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Business Hours</h3>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Business Hours</h3>
                     <p className="text-sm text-muted-foreground">
                       Monday - Saturday: 9:00 AM - 7:00 PM<br />
                       Sunday: Closed
@@ -135,7 +131,7 @@ const Contact = () => {
 
               {/* Quick Actions */}
               <div className="flex flex-col gap-3 pt-4">
-                <Button asChild variant="gold" size="lg" className="w-full">
+                <Button asChild variant="coral" size="lg" className="w-full">
                   <a href="tel:+917607931887">
                     <Phone className="h-5 w-5" />
                     Call Now
@@ -152,14 +148,14 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div className="lg:col-span-3">
-              <div className="bg-card rounded-2xl shadow-card border border-border/50 p-6 md:p-8">
-                <h2 className="text-2xl font-bold text-foreground mb-2">Send Us a Message</h2>
-                <p className="text-muted-foreground mb-8">
+              <div className="bg-card rounded-2xl border border-border shadow-soft p-6 md:p-8">
+                <h2 className="text-xl font-bold text-foreground mb-2">Send Us a Message</h2>
+                <p className="text-muted-foreground text-sm mb-6">
                   Fill out the form below and we'll get back to you as soon as possible.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                         Your Name *
@@ -219,12 +215,12 @@ const Contact = () => {
                       placeholder="Tell us about your requirements..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      rows={5}
+                      rows={4}
                       className="resize-none"
                     />
                   </div>
 
-                  <Button type="submit" variant="gold" size="xl" className="w-full" disabled={isSubmitting}>
+                  <Button type="submit" variant="coral" size="xl" className="w-full" disabled={isSubmitting}>
                     {isSubmitting ? (
                       "Submitting..."
                     ) : (
@@ -242,7 +238,7 @@ const Contact = () => {
       </section>
 
       {/* Map Section */}
-      <section className="h-96 bg-secondary/30">
+      <section className="h-80 bg-secondary">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.9736147891095!2d72.88394657499!3d19.05838928213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c89f5f2b82c9%3A0x3a39a5df5fa7b5d1!2sSaki%20Naka%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1702389234567!5m2!1sen!2sin"
           width="100%"

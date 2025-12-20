@@ -25,7 +25,7 @@ const NotFound = () => {
             Sorry, the page you're looking for doesn't exist or has been moved.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild variant="gold" size="lg">
+            <Button asChild variant="coral" size="lg">
               <Link to="/">
                 <Home className="h-5 w-5" />
                 Go to Homepage

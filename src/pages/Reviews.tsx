@@ -67,19 +67,15 @@ const Reviews = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="py-16 md:py-24 gradient-hero relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_hsl(var(--gold))_0%,_transparent_40%)]" />
-        </div>
-        
-        <div className="container-narrow relative z-10 text-center">
-          <span className="inline-block text-gold font-semibold text-sm tracking-wider uppercase mb-4 opacity-0 animate-fade-in">
+      <section className="py-12 md:py-20 bg-light-blue">
+        <div className="container-narrow text-center">
+          <span className="inline-block text-primary font-medium text-sm tracking-wider uppercase mb-4 opacity-0 animate-fade-in">
             Client Testimonials
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6 opacity-0 animate-fade-in-up animation-delay-100">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 opacity-0 animate-fade-in-up animation-delay-100">
             What Our Clients Say
           </h1>
-          <p className="text-lg text-silver/90 max-w-2xl mx-auto opacity-0 animate-fade-in-up animation-delay-200">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto opacity-0 animate-fade-in-up animation-delay-200">
             Don't just take our word for it. Here's what our satisfied customers have to say 
             about their experience with RRP Enterprises.
           </p>
@@ -87,71 +83,71 @@ const Reviews = () => {
       </section>
 
       {/* Stats Banner */}
-      <section className="py-8 bg-gold">
+      <section className="py-6 bg-primary">
         <div className="container-narrow">
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
             <div className="flex items-center gap-2">
               <div className="flex">
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} className="h-5 w-5 text-navy fill-navy" />
+                  <Star key={i} className="h-5 w-5 text-primary-foreground fill-primary-foreground" />
                 ))}
               </div>
-              <span className="text-navy font-bold">5.0 Rating</span>
+              <span className="text-primary-foreground font-bold">5.0 Rating</span>
             </div>
-            <div className="h-6 w-px bg-navy/30 hidden md:block" />
-            <p className="text-navy font-medium">500+ Happy Customers</p>
-            <div className="h-6 w-px bg-navy/30 hidden md:block" />
-            <p className="text-navy font-medium">99% Satisfaction Rate</p>
+            <div className="h-6 w-px bg-primary-foreground/30 hidden md:block" />
+            <p className="text-primary-foreground font-medium">500+ Happy Customers</p>
+            <div className="h-6 w-px bg-primary-foreground/30 hidden md:block" />
+            <p className="text-primary-foreground font-medium">99% Satisfaction Rate</p>
           </div>
         </div>
       </section>
 
       {/* Reviews Grid */}
-      <section className="py-20 bg-background">
+      <section className="py-16 bg-background">
         <div className="container-narrow">
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4">
             {reviews.map((review, index) => (
               <div
                 key={review.name}
-                className="relative p-6 rounded-2xl bg-card border border-border/50 shadow-card hover:shadow-elevated transition-all duration-300 opacity-0 animate-fade-in-up"
+                className="relative p-6 rounded-2xl bg-card border border-border shadow-soft hover:shadow-card transition-all duration-300 opacity-0 animate-fade-in-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Quote Icon */}
-                <Quote className="absolute top-4 right-4 h-8 w-8 text-gold/20" />
+                <Quote className="absolute top-4 right-4 h-8 w-8 text-primary/10" />
                 
                 {/* Service Tag */}
-                <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-light-blue text-primary text-xs font-medium mb-4">
                   {review.service}
                 </span>
                 
                 {/* Stars */}
-                <div className="flex gap-1 mb-4">
+                <div className="flex gap-0.5 mb-4">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
                       className={cn(
-                        "h-5 w-5",
-                        i < review.rating ? "text-gold fill-gold" : "text-border"
+                        "h-4 w-4",
+                        i < review.rating ? "text-amber-400 fill-amber-400" : "text-border"
                       )}
                     />
                   ))}
                 </div>
                 
                 {/* Review Text */}
-                <p className="text-foreground/80 leading-relaxed mb-6">
+                <p className="text-foreground/80 leading-relaxed mb-6 text-sm">
                   "{review.review}"
                 </p>
                 
                 {/* Author */}
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-royal flex items-center justify-center">
-                    <span className="text-primary-foreground font-bold">
+                  <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                    <span className="text-primary-foreground font-semibold text-sm">
                       {review.name.split(" ").map(n => n[0]).join("")}
                     </span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">{review.name}</p>
-                    <p className="text-sm text-muted-foreground">{review.location}</p>
+                    <p className="font-medium text-foreground text-sm">{review.name}</p>
+                    <p className="text-xs text-muted-foreground">{review.location}</p>
                   </div>
                 </div>
               </div>
@@ -161,7 +157,7 @@ const Reviews = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-secondary/30">
+      <section className="py-16 bg-light-blue">
         <div className="container-narrow text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
             Join Our Satisfied Customers
@@ -170,7 +166,7 @@ const Reviews = () => {
             Experience the same professional service that has earned us 5-star reviews 
             from hundreds of customers across Mumbai.
           </p>
-          <Button asChild variant="gold" size="xl">
+          <Button asChild variant="coral" size="xl">
             <Link to="/contact">
               Get Started Today
               <ArrowRight className="h-5 w-5" />
