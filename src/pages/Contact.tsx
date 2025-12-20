@@ -92,7 +92,7 @@ const Contact = () => {
                     <a className="text-primary hover:underline font-medium text-sm" href="tel:+919082317166">
                       +91 90823 17166  
                     </a>
-                    <p className="text-xs text-muted-foreground mt-1">Available Mon-Sat, 9 AM - 7 PM</p>
+                    <p className="text-xs text-muted-foreground mt-1">Available Mon-Sat, 10:30 AM - 5:30 PM</p>
                   </div>
                 </div>
 
