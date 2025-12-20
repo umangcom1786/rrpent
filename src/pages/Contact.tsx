@@ -5,43 +5,37 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-
-const services = [
-  "Gumasta License",
-  "Udyam/MSME Registration",
-  "Rent Agreement",
-  "Food License (FSSAI)",
-  "Other Services",
-];
-
+const services = ["Gumasta License", "Udyam/MSME Registration", "Rent Agreement", "Food License (FSSAI)", "Other Services"];
 const Contact = () => {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     service: "",
-    message: "",
+    message: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
+    await new Promise(resolve => setTimeout(resolve, 1000));
     toast({
       title: "Request Submitted!",
-      description: "We'll contact you shortly. Thank you for choosing RRP Enterprises.",
+      description: "We'll contact you shortly. Thank you for choosing RRP Enterprises."
     });
-
-    setFormData({ name: "", phone: "", service: "", message: "" });
+    setFormData({
+      name: "",
+      phone: "",
+      service: "",
+      message: ""
+    });
     setIsSubmitting(false);
   };
-
-  return (
-    <Layout>
+  return <Layout>
       {/* Hero */}
       <section className="py-12 md:py-20 bg-light-blue">
         <div className="container-narrow">
@@ -95,8 +89,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground text-sm mb-1">Phone / WhatsApp</h3>
-                    <a href="tel:+917607931887" className="text-primary hover:underline font-medium text-sm">
-                      +91 76079 31887
+                    <a className="text-primary hover:underline font-medium text-sm" href="tel:+919082317166">
+                      +91 90823 17166  
                     </a>
                     <p className="text-xs text-muted-foreground mt-1">Available Mon-Sat, 9 AM - 7 PM</p>
                   </div>
@@ -122,7 +116,7 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-foreground text-sm mb-1">Business Hours</h3>
                     <p className="text-sm text-muted-foreground">
-                      Monday - Saturday: 9:00 AM - 7:00 PM<br />
+                      Monday - Saturday: 10:00 AM - 6:00 PM<br />
                       Sunday: Closed
                     </p>
                   </div>
@@ -160,29 +154,19 @@ const Contact = () => {
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                         Your Name *
                       </label>
-                      <Input
-                        id="name"
-                        type="text"
-                        placeholder="Enter your full name"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        required
-                        className="h-12"
-                      />
+                      <Input id="name" type="text" placeholder="Enter your full name" value={formData.name} onChange={e => setFormData({
+                      ...formData,
+                      name: e.target.value
+                    })} required className="h-12" />
                     </div>
                     <div>
                       <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
                         Phone Number *
                       </label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        placeholder="Enter your phone number"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        required
-                        className="h-12"
-                      />
+                      <Input id="phone" type="tel" placeholder="Enter your phone number" value={formData.phone} onChange={e => setFormData({
+                      ...formData,
+                      phone: e.target.value
+                    })} required className="h-12" />
                     </div>
                   </div>
 
@@ -190,19 +174,14 @@ const Contact = () => {
                     <label htmlFor="service" className="block text-sm font-medium text-foreground mb-2">
                       Service Type *
                     </label>
-                    <select
-                      id="service"
-                      value={formData.service}
-                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      required
-                      className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    >
+                    <select id="service" value={formData.service} onChange={e => setFormData({
+                    ...formData,
+                    service: e.target.value
+                  })} required className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
                       <option value="">Select a service</option>
-                      {services.map((service) => (
-                        <option key={service} value={service}>
+                      {services.map(service => <option key={service} value={service}>
                           {service}
-                        </option>
-                      ))}
+                        </option>)}
                     </select>
                   </div>
 
@@ -210,25 +189,17 @@ const Contact = () => {
                     <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
                       Your Message
                     </label>
-                    <Textarea
-                      id="message"
-                      placeholder="Tell us about your requirements..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      rows={4}
-                      className="resize-none"
-                    />
+                    <Textarea id="message" placeholder="Tell us about your requirements..." value={formData.message} onChange={e => setFormData({
+                    ...formData,
+                    message: e.target.value
+                  })} rows={4} className="resize-none" />
                   </div>
 
                   <Button type="submit" variant="coral" size="xl" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? (
-                      "Submitting..."
-                    ) : (
-                      <>
+                    {isSubmitting ? "Submitting..." : <>
                         Submit Request
                         <Send className="h-5 w-5" />
-                      </>
-                    )}
+                      </>}
                   </Button>
                 </form>
               </div>
@@ -239,19 +210,10 @@ const Contact = () => {
 
       {/* Map Section */}
       <section className="h-80 bg-secondary">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.9736147891095!2d72.88394657499!3d19.05838928213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c89f5f2b82c9%3A0x3a39a5df5fa7b5d1!2sSaki%20Naka%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1702389234567!5m2!1sen!2sin"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title="RRP Enterprises Location"
-        />
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.9736147891095!2d72.88394657499!3d19.05838928213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c89f5f2b82c9%3A0x3a39a5df5fa7b5d1!2sSaki%20Naka%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1702389234567!5m2!1sen!2sin" width="100%" height="100%" style={{
+        border: 0
+      }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="RRP Enterprises Location" />
       </section>
-    </Layout>
-  );
+    </Layout>;
 };
-
 export default Contact;
